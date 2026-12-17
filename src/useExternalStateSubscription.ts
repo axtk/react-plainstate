@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from "react";
 import { isState, type State, type StatePayloadMap } from "plainstate";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { Subscribe } from "../state.ts";
 import type { SetExternalStateValue } from "./types/SetExternalStateValue.ts";
 
