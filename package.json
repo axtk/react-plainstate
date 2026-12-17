@@ -1,5 +1,5 @@
 {
-  "name": "react-stategear",
+  "name": "react-plainstate",
   "version": "0.8.4",
   "description": "A shared state management and routing lib for React apps",
   "main": "./dist/index.cjs",
@@ -33,7 +33,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/axtk/react-stategear.git"
+    "url": "git+https://github.com/axtk/react-plainstate.git"
   },
   "keywords": [
     "state",
@@ -64,6 +64,6 @@
     "zod": "^4.6.7"
   },
   "dependencies": {
-    "stategear": "^0.8.0"
+    "plainstate": "^0.9.0"
   }
 }

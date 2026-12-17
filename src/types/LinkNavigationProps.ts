@@ -1,4 +1,4 @@
-import type { NavigationOptions } from "stategear";
+import type { NavigationOptions } from "plainstate";
 
 export type LinkNavigationProps = {
   "data-spa"?: NavigationOptions["spa"];

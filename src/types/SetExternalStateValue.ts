@@ -1,4 +1,4 @@
-import type { State, StatePayloadMap } from "stategear";
+import type { State, StatePayloadMap } from "plainstate";
 
 export type SetExternalStateValue<
   T,

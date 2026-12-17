@@ -1,5 +1,5 @@
 import { type RefObject, useContext, useEffect } from "react";
-import type { ContainerElement, Route } from "stategear";
+import type { ContainerElement, Route } from "plainstate";
 import { RouteContext } from "./RouteContext.ts";
 
 /**

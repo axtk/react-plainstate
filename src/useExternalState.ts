@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { isState, type State, type StatePayloadMap } from "stategear";
+import { isState, type State, type StatePayloadMap } from "plainstate";
 import { shallowEqual } from "./shallowEqual.ts";
 import type { SetExternalStateValue } from "./types/SetExternalStateValue.ts";
 import type { Subscribe } from "./types/Subscribe.ts";

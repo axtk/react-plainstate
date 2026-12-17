@@ -1,4 +1,4 @@
-import type { LocationValue } from "stategear";
+import type { LocationValue } from "plainstate";
 
 export type EnhanceHref<T extends { href?: string | undefined }> = Omit<
   T,

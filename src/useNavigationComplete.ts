@@ -1,5 +1,5 @@
 import { useContext, useEffect } from "react";
-import type { EventCallback, NavigationOptions } from "stategear";
+import type { EventCallback, NavigationOptions } from "plainstate";
 import { RouteContext } from "./RouteContext.ts";
 
 export function useNavigationComplete(

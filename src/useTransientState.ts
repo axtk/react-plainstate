@@ -1,5 +1,5 @@
 import { useCallback, useContext, useMemo, useRef, useState } from "react";
-import { isState, State } from "stategear";
+import { isState, State } from "plainstate";
 import { TransientStateContext } from "./TransientStateContext.ts";
 import type { SetExternalStateValue } from "./types/SetExternalStateValue.ts";
 import type { TransientState } from "./types/TransientState.ts";

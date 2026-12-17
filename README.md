@@ -1,4 +1,4 @@
-# react-stategear
+# react-plainstate
 
 This library explores an approach to shared state management and routing in React apps that seeks to extend common React patterns to these topics in order to produce concise and familiar code.
 
@@ -10,7 +10,7 @@ Core parts:
 - **[Routing](#routing)**:<br> [URL-based rendering](#url-based-rendering) · [SPA navigation and link components](#spa-navigation-and-link-components) · [Routing middleware](#routing-middleware) · [URL as state](#url-as-state) · [Type-safe routes](#type-safe-routes) · [Nested routes](#nested-routes)
 - **[Async state management](#async-state)**:<br> [Shared and local async action state](#shared-and-local-async-action-state) · [Silent pending state](#silent-pending-state) · [Delayed pending state](#delayed-pending-state) · [Initializing and scoping with Provider](#action-state-provider)
 
-\+ [Annotated live demos](#annotated-live-demos) · [Internals](#internals) · [Motivation and comparison](https://axtk.github.io/posts/react-stategear_backstory)
+\+ [Annotated live demos](#annotated-live-demos) · [Internals](#internals) · [Motivation and comparison](https://axtk.github.io/posts/react-plainstate_backstory)
 
 ## Shared state
 
@@ -21,7 +21,7 @@ This library's approach is focused on simplicity of both setting up shared state
 Move local state to the full-fledged shared state with minimal paradigm shift and minimal code changes:
 
 ```diff
-+ import { State, useExternalState } from "react-stategear";
++ import { State, useExternalState } from "react-plainstate";
 +
 + const counterState = new State(0);
 
@@ -64,8 +64,8 @@ With SSR, it's common practice to put shared values into React Context rather th
 
 ```diff
 + import { createContext, useContext } from "react";
-- import { State, useExternalState } from "react-stategear";
-+ import { State, useExternalState, useInitialValue } from "react-stategear";
+- import { State, useExternalState } from "react-plainstate";
++ import { State, useExternalState, useInitialValue } from "react-plainstate";
 
 - const counterState = new State(0);
 + const AppContext = createContext(null);
@@ -109,7 +109,7 @@ With SSR, it's common practice to put shared values into React Context rather th
 
 ```js
 import { createContext, useContext } from "react";
-import { State, useExternalState, useInitialValue } from "react-stategear";
+import { State, useExternalState, useInitialValue } from "react-plainstate";
 
 const AppContext = createContext(null);
 
@@ -148,7 +148,7 @@ export function App() {
 Pass an optional selector function as a second parameter to `useExternalState(state, selector?, equal?)` to pick a state value derived from `state`. The selector function `(x) => y` defines how the state value `x` is transformed before it's returned from the hook.
 
 ```jsx
-import { State, useExternalState } from "react-stategear";
+import { State, useExternalState } from "react-plainstate";
 
 const appState = {
   items: new State({/* ... id: { name: string } */}),
@@ -180,7 +180,7 @@ Or, alternatively, with a React Context:
 
 ```jsx
 import { createContext, useContext } from "react";
-import { State, useExternalState, useInitialValue } from "react-stategear";
+import { State, useExternalState, useInitialValue } from "react-plainstate";
 
 const AppContext = createContext(null);
 
@@ -228,7 +228,7 @@ Use the `useExternalStateSubscription(state, subscribe?, getSnapshot?)` hook for
 
 ```js
 import { useMemo } from "react";
-import { State, subscribe, useExternalState } from "react-stategear";
+import { State, subscribe, useExternalState } from "react-plainstate";
 
 const itemState = new State({
   /* A map of `<id>: <item>` */
@@ -261,7 +261,7 @@ function ItemCard({ id }) {
 Replace `State` with `PersistentState` as shown below to get the state data synced to the specified `key` in `localStorage` and restored on page reload. After a persistent state is created, use it with `useExternalState(state)` the same way as `State` instances.
 
 ```js
-import { PersistentState } from "react-stategear";
+import { PersistentState } from "react-plainstate";
 
 const counterState = new PersistentState(0, { key: "counter" });
 ```
@@ -283,7 +283,7 @@ Under the hood, URL-based rendering and SPA navigation boil down to accessing an
 URL-based rendering with `at(url, x, y?)` shown below works similarly to conditional rendering with the ternary operator `atURL ? x : y`. It's equally applicable to prop values and components:
 
 ```jsx
-import { useRoute } from "react-stategear";
+import { useRoute } from "react-plainstate";
 
 function App() {
   const { at } = useRoute();
@@ -313,7 +313,7 @@ function App() {
 The shape of the SPA navigation API is largely aligned with the similar built-in browser APIs (while still being compatible with SSR):
 
 ```diff
-+ import { A, useRoute } from "react-stategear";
++ import { A, useRoute } from "react-plainstate";
 
   function UserNav({ signedIn }) {
 +   const { route } = useRoute();
@@ -345,9 +345,9 @@ The shape of the SPA navigation API is largely aligned with the similar built-in
 route.navigate({ href: "/intro", history: "replace", scroll: "off" });
 ```
 
-The `options` object takes the shape of the [navigation options](https://www.npmjs.com/package/stategear#navigation-options).
+The `options` object takes the shape of the [navigation options](https://www.npmjs.com/package/plainstate#navigation-options).
 
-⬥ Tweak link components by adding a relevant combination of `href`, `target`, and `data-` props corresponding to the [navigation options](https://www.npmjs.com/package/stategear#navigation-options):
+⬥ Tweak link components by adding a relevant combination of `href`, `target`, and `data-` props corresponding to the [navigation options](https://www.npmjs.com/package/plainstate#navigation-options):
 
 ```jsx
 <A href="/intro">Intro</A>
@@ -370,7 +370,7 @@ Using props compatible with HTML link attributes makes link components easily in
 Some common examples of what can be handled with the routing middleware include redirecting to another URL, preventing navigation with unsaved user input, setting the page title based on the current URL:
 
 ```jsx
-import { useNavigationComplete, useNavigationStart } from "react-stategear";
+import { useNavigationComplete, useNavigationStart } from "react-plainstate";
 
 function setTitle({ href }) {
   document.title = href === "/intro" ? "Intro" : "App";
@@ -401,7 +401,7 @@ function App() {
 
 &#x2BC8; [Live demo: Routing middleware](https://codesandbox.io/p/sandbox/9ks34r?file=%2Fsrc%2FApp.tsx)
 
-⬥ The object parameter of the hooks' callbacks has the shape of the [navigation options](https://www.npmjs.com/package/stategear#navigation-options), including `href` and `referrer`, the navigation destination and initial URLs.
+⬥ The object parameter of the hooks' callbacks has the shape of the [navigation options](https://www.npmjs.com/package/plainstate#navigation-options), including `href` and `referrer`, the navigation destination and initial URLs.
 
 ⬥ The callback of both hooks is first called when the component gets mounted if the route is already in the navigation-complete state.
 
@@ -410,7 +410,7 @@ function App() {
 When it's necessary to put a portion of the app's state to the URL, use the `useRouteState()` hook to manage URL parameters as state in a `useState`-like manner. Use the React's state mental model and migrate from local state without major code rewrites:
 
 ```diff
-+ import { useRouteState } from "react-stategear";
++ import { useRouteState } from "react-plainstate";
 
   function App() {
 -   const [{ coords }, setState] = useState({ coords: { x: 0, y: 0 } });
@@ -440,7 +440,7 @@ When it's necessary to put a portion of the app's state to the URL, use the `use
 
 &#x2BC8; [Live demo: URL parameters as state](https://codesandbox.io/p/sandbox/6rp4sy?file=%252Fsrc%252FApp.tsx)
 
-⬥ `useRouteState(url, options?)` has an optional second parameter in the shape of the [navigation options](https://www.npmjs.com/package/stategear#navigation-options). Pass `{ scroll: "off" }` as `options` to opt out from the default scroll-to-the-top behavior when the URL changes.
+⬥ `useRouteState(url, options?)` has an optional second parameter in the shape of the [navigation options](https://www.npmjs.com/package/plainstate#navigation-options). Pass `{ scroll: "off" }` as `options` to opt out from the default scroll-to-the-top behavior when the URL changes.
 
 ⬥ See also the [Type-safe routes](#type-safe-routes) section. &#x2BC8; [Live demo: Type-safe URL parameters as state](https://codesandbox.io/p/sandbox/6ck4qz?file=%252Fsrc%252FShapeSection.tsx)
 
@@ -501,7 +501,7 @@ The URL schema as shown above doesn't have to cover the entire app. This approac
 On the other hand, once the entire app is covered with type-safe routes, it might be reasonable to prevent future use of relaxed typing with string and RegExp URL patterns. This can be achieved by adding the following type declaration that effectively disallows string and RegExp URL patterns:
 
 ```ts
-declare module "react-stategear" {
+declare module "react-plainstate" {
   interface URLConfig {
     strict: true;
   }
@@ -544,7 +544,7 @@ Use the `useTransientState()` hook to track an asynchronous action's state, whet
 In the example below, storing and rendering the essential app data (`items`) and the happy path scenario remain unaffected. The loading and error state handling works like a decoupled scaffolding to the main scenario. (`items` are stored in local state here, but any other state used by the app can be there instead.)
 
 ```diff
-+ import { useTransientState } from "react-stategear";
++ import { useTransientState } from "react-plainstate";
 - import { fetchItems } from "./fetchItems.js";
 + import { fetchItems as fetchItemsOriginal } from "./fetchItems.js";
 
@@ -565,7 +565,7 @@ In the example below, storing and rendering the essential app data (`items`) and
 ```
 
 ```diff
-+ import { useTransientState } from "react-stategear";
++ import { useTransientState } from "react-plainstate";
 
 - export function Status({ state }) {
 + export function Status() {
@@ -624,7 +624,7 @@ fetchItems({ throws: true }).catch(handleError);
 `<TransientStateProvider>` creates an isolated instance of initial shared async action state. Its prime use cases are SSR and tests. It isn't required with client-side rendering, but it can be used to separate action states of larger self-contained portions of an app.
 
 ```jsx
-import { TransientStateProvider } from "react-stategear";
+import { TransientStateProvider } from "react-plainstate";
 
 <TransientStateProvider>
   <App />
@@ -672,8 +672,8 @@ Async action state
 
 - [Shared async action state](https://codesandbox.io/p/sandbox/x9d2c9?file=%252Fsrc%252FItemList.tsx)
 
-Find also the code of these live demos in the repo's [`tests`](https://github.com/axtk/react-stategear/tree/main/tests) directory.
+Find also the code of these live demos in the repo's [`tests`](https://github.com/axtk/react-plainstate/tree/main/tests) directory.
 
 ## Internals
 
-[`stategear`](https://www.npmjs.com/package/stategear)
+[`plainstate`](https://www.npmjs.com/package/plainstate)

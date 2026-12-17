@@ -1,5 +1,5 @@
 import { useCallback, useContext, useMemo } from "react";
-import type { NavigationOptions } from "stategear";
+import type { NavigationOptions } from "plainstate";
 import { RouteContext } from "./RouteContext.ts";
 import type { RenderCallback } from "./types/RenderCallback.ts";
 import type { Subscribe } from "./types/Subscribe.ts";

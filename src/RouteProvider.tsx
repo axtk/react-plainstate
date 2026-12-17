@@ -1,5 +1,5 @@
 import { type ReactNode, useEffect } from "react";
-import { Route } from "stategear";
+import { Route } from "plainstate";
 import { RouteContext } from "./RouteContext.ts";
 import { useInitialValue } from "./useInitialValue.ts";
 

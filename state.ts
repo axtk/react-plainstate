@@ -1,4 +1,4 @@
-export * from "stategear";
+export * from "plainstate";
 export * from "./src/shallowEqual.ts";
 export * from "./src/TransientStateContext.ts";
 export * from "./src/TransientStateProvider.tsx";
