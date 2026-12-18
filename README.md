@@ -611,16 +611,6 @@ const [state, fetchItems] = useTransientState("items", rawFetchItems);
 fetchItems({ delay: 500 }); // in milliseconds
 ```
 
-### Custom rejection handler
-
-Allow the trackable action to reject explicitly with `{ throws: true }` as the last parameter, along with exposing `state.error` returned from `useTransientState` that goes by default.
-
-```js
-const [state, fetchItems] = useTransientState("items", rawFetchItems);
-
-fetchItems({ throws: true }).catch(handleError);
-```
-
 ### Action state provider
 
 `<TransientStateProvider>` creates an isolated instance of initial shared async action state. Its prime use cases are SSR and tests. It isn't required with client-side rendering, but it can be used to separate action states of larger self-contained portions of an app.

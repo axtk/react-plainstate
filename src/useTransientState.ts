@@ -35,11 +35,6 @@ export type TransientStateOptions = {
    * likely to complete by the end of a short delay.
    */
   delay?: number;
-  /**
-   * Allows the async action to reject explicitly, along with exposing
-   * the action state's `error` property that goes by default.
-   */
-  throws?: boolean;
 };
 
 export type ControllableTransientState = TransientState & {
@@ -118,7 +113,7 @@ export function useTransientState<F extends (...args: unknown[]) => unknown>(
           ...createState(false, false, error),
         }));
 
-        if (options?.throws) throw error;
+        throw error;
       }
 
       if (result instanceof Promise) {
@@ -162,7 +157,7 @@ export function useTransientState<F extends (...args: unknown[]) => unknown>(
               ...createState(false, false, error),
             }));
 
-            if (options?.throws) throw error;
+            throw error;
           }) as ReturnType<F>;
       }
 
