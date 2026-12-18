@@ -442,6 +442,14 @@ When it's necessary to put a portion of the app's state to the URL, use the `use
 
 ⬥ `useRouteState(url, options?)` has an optional second parameter in the shape of the [navigation options](https://www.npmjs.com/package/plainstate#navigation-options). Pass `{ scroll: "off" }` as `options` to opt out from the default scroll-to-the-top behavior when the URL changes.
 
+⬥ Alongside the URL parameters (such as `query`), the route `state` returned from `let [state, setState] = useRouteState(url, options?)` includes the following properties:
+- `ok`, which is a boolean value telling whether the current URL matches the hook's `url` parameter;
+- `href`, which is the current URL string.
+
+The `query` part of the route `state` is an empty object if there are no URL parameters or the current URL doesn't match the hook's `url` parameter.
+
+⬥ Calling the URL state setter `setState()` returned from `useRouteState()` navigates to the updated URL.
+
 ⬥ See also the [Type-safe routes](#type-safe-routes) section. &#x2BC8; [Live demo: Type-safe URL parameters as state](https://codesandbox.io/p/sandbox/6ck4qz?file=%252Fsrc%252FShapeSection.tsx)
 
 ### Type-safe routes
@@ -490,8 +498,8 @@ at(url("/sections/:id"), ({ params }) => <Section id={params.id} />);
 const [state, setState] = useRouteState(url("/"));
 //     ^ { query?: { x: number, y: number } }
 
-<A href={url("/sections/:id", { id: 1 })}>Section 1</A>;
-//                            ^ { id: number }
+<A href={url("/sections/:id", { params: { id: 1 } })}>Section 1</A>;
+//                                        ^ { id: number }
 ```
 
 &#x2BC8; Live demos: [Type-safe URL-based rendering](https://codesandbox.io/p/sandbox/tltq5r?file=%252Fsrc%252FApp.tsx) &middot; [Type-safe URL parameters as state](https://codesandbox.io/p/sandbox/6ck4qz?file=%252Fsrc%252FShapeSection.tsx)
