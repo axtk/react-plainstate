@@ -134,7 +134,7 @@ export function App() {
     <AppContext.Provider value={appState}>
       <ItemList/>
       {/* ... */}
-    </AppContext.Provide>
+    </AppContext.Provider>
   );
 }
 ```
@@ -546,11 +546,11 @@ In the example below, storing and rendering the essential app data (`items`) and
 ```diff
 + import { useTransientState } from "react-plainstate";
 - import { fetchItems } from "./fetchItems.js";
-+ import { fetchItems as fetchItemsOriginal } from "./fetchItems.js";
++ import { fetchItems as rawFetchItems } from "./fetchItems.js";
 
   export function ItemList() {
     const [items, setItems] = useState([]);
-+   const [state, fetchItems] = useTransientState("items", fetchItemsOriginal);
++   const [state, fetchItems] = useTransientState("items", rawFetchItems);
 
     useEffect(() => {
       // The fetched items can be stored with any approach to app state
@@ -592,18 +592,20 @@ Use case: background actions or optimistic updates.
 Set `{ silent: true }` as the last parameter of the trackable action returned from the `useTransientState` hook to prevent the `pending` property from switching to `true` in the pending state.
 
 ```js
-const [state, fetchItems] = useTransientState(fetchItemsOriginal);
+const [state, fetchItems] = useTransientState("items", rawFetchItems);
 //     ^ `state.pending` remains `false` in the silent mode
 
 fetchItems({ silent: true });
 ```
+
+If the original action `rawFetchItems` has its own parameters, like, for example, `rawFetchItems({ filter: "latest" })`, the trackable action `fetchItems` accepts them all, too, followed by the optional invocation mode parameter shown above: `fetchItems({ filter: "latest" }, { silent: true })`.
 
 ### Delayed pending state
 
 Use case: Avoid flashing a process indicator when the action is likely to complete in a short while by delaying the pending state.
 
 ```js
-const [state, fetchItems] = useTransientState(fetchItemsOriginal);
+const [state, fetchItems] = useTransientState("items", rawFetchItems);
 //     ^ `state.pending` remains `false` during the delay
 
 fetchItems({ delay: 500 }); // in milliseconds
@@ -614,7 +616,7 @@ fetchItems({ delay: 500 }); // in milliseconds
 Allow the trackable action to reject explicitly with `{ throws: true }` as the last parameter, along with exposing `state.error` returned from `useTransientState` that goes by default.
 
 ```js
-const [state, fetchItems] = useTransientState(fetchItemsOriginal);
+const [state, fetchItems] = useTransientState("items", rawFetchItems);
 
 fetchItems({ throws: true }).catch(handleError);
 ```
