@@ -589,6 +589,8 @@ In the example below, storing and rendering the essential app data (`items`) and
 
 &#x2BC8; [Live demo: Shared async action state](https://codesandbox.io/p/sandbox/x9d2c9?file=%252Fsrc%252FItemList.tsx)
 
+⬥ Just like before adding `useTransientState()` to a component's code, handling potential out-of-order async resolutions of multiple action calls belongs to the action's setup. `useTransientState()` doesn't impose specific behavior in this regard.
+
 ### Shared and local async action state
 
 Use a string key with `useTransientState(key, action?)` to access the same action state from multiple components (as in `ItemList` and `Status` above). Pass `null` as the key to have the action state scoped locally to the component where the hook is used.
