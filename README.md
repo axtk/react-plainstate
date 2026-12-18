@@ -443,6 +443,7 @@ When it's necessary to put a portion of the app's state to the URL, use the `use
 ⬥ `useRouteState(url, options?)` has an optional second parameter in the shape of the [navigation options](https://www.npmjs.com/package/plainstate#navigation-options). Pass `{ scroll: "off" }` as `options` to opt out from the default scroll-to-the-top behavior when the URL changes.
 
 ⬥ Alongside the URL parameters (such as `query`), the route `state` returned from `let [state, setState] = useRouteState(url, options?)` includes the following properties:
+
 - `ok`, which is a boolean value telling whether the current URL matches the hook's `url` parameter;
 - `href`, which is the current URL string.
 
