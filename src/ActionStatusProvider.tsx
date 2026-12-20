@@ -25,7 +25,10 @@ export const ActionStatusProvider = ({
 
     if (typeof value === "object" && value !== null)
       return new Map(
-        Object.entries(value).map(([key, value]) => [key, new ActionStatus(value)]),
+        Object.entries(value).map(([key, value]) => [
+          key,
+          new ActionStatus(value),
+        ]),
       );
 
     return new Map<string, ActionStatus>();

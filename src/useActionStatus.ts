@@ -1,4 +1,9 @@
-import { ActionStatus, ActionStatusData, ActionStatusExtendedSource, isState } from "plainstate";
+import {
+  ActionStatus,
+  type ActionStatusData,
+  type ActionStatusExtendedSource,
+  isState,
+} from "plainstate";
 import { useContext, useMemo, useRef, useState } from "react";
 import { ActionStatusContext } from "./ActionStatusContext.ts";
 import type { SetExternalStateValue } from "./types/SetExternalStateValue.ts";
@@ -18,10 +23,7 @@ export type ControllableActionStatusData = ActionStatusData & {
 export function useActionStatus<F extends (...args: unknown[]) => unknown>(
   state: string | ActionStatus | null,
   action: F,
-): [
-  ControllableActionStatusData,
-  ActionStatusExtendedSource<F>,
-];
+): [ControllableActionStatusData, ActionStatusExtendedSource<F>];
 
 export function useActionStatus(
   state: string | ActionStatus | null,
@@ -30,10 +32,7 @@ export function useActionStatus(
 export function useActionStatus<F extends (...args: unknown[]) => unknown>(
   state: string | ActionStatus | null,
   action?: F,
-): [
-  ControllableActionStatusData,
-  ActionStatusExtendedSource<F>?,
-] {
+): [ControllableActionStatusData, ActionStatusExtendedSource<F>?] {
   let stateMap = useContext(ActionStatusContext);
   let stateRef = useRef<ActionStatus | null>(null);
   let [stateItemInited, setStateItemInited] = useState(false);
