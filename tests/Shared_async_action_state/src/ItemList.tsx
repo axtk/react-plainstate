@@ -1,18 +1,18 @@
 import { type CSSProperties, useCallback, useEffect, useState } from "react";
-import { useTransientState } from "../../../index.ts";
+import { useActionStatus } from "../../../index.ts";
 import { fetchItems as fetchItemsOriginal, type Item } from "./fetchItems.ts";
 
 export function ItemList() {
   const [items, setItems] = useState<Item[]>([]);
 
-  // This hook returns the async action's state and a trackable
+  // This hook returns the async action's status and a trackable
   // version of the async action
-  const [{ initial, pending, error }, fetchItems] = useTransientState(
+  const [{ initial, pending, error }, fetchItems] = useActionStatus(
     "items",
     fetchItemsOriginal,
   );
   // By using a string key as a parameter, this hook makes the
-  // action's state accessible to other components in the app
+  // action's status accessible to other components in the app
   // (see `Status.tsx` that accesses this state)
 
   const loadItems = useCallback(() => {

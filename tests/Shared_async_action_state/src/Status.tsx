@@ -1,9 +1,9 @@
-import { useTransientState } from "../../../index.ts";
+import { useActionStatus } from "../../../index.ts";
 
 export function Status() {
-  // The hook accesses the async action state updated in the `ItemList`
+  // The hook accesses the async action status updated in the `ItemList`
   // component by using the same string key
-  const [{ initial, pending, error }] = useTransientState("items");
+  const [{ initial, pending, error }] = useActionStatus("items");
 
   // if (initial) return <>⚪ Initial</>;
 

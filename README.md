@@ -8,7 +8,7 @@ Core parts:
 
 - **[Shared state management](#shared-state)**:<br> [Without Context](#sharing-state-without-context) · [With Context](#sharing-state-via-context) · [Selectors](#selectors) · [Optional integration with Immer](#optional-integration-with-immer) · [Custom subscription](#custom-subscription) · [Persistence across page reloads](#persistence-across-page-reloads)
 - **[Routing](#routing)**:<br> [URL-based rendering](#url-based-rendering) · [SPA navigation and link components](#spa-navigation-and-link-components) · [Routing middleware](#routing-middleware) · [URL as state](#url-as-state) · [Type-safe routes](#type-safe-routes) · [Nested routes](#nested-routes)
-- **[Async state management](#async-state)**:<br> [Shared and local async action state](#shared-and-local-async-action-state) · [Silent pending state](#silent-pending-state) · [Delayed pending state](#delayed-pending-state) · [Initializing and scoping with Provider](#action-state-provider)
+- **[Async state management](#async-state)**:<br> [Shared and local async action status](#shared-and-local-async-action-status) · [Silent pending state](#silent-pending-state) · [Delayed pending state](#delayed-pending-state) · [Initializing and scoping with Provider](#action-status-provider)
 
 \+ [Annotated live demos](#annotated-live-demos) · [Internals](#internals) · [Motivation and comparison](https://axtk.github.io/posts/react-plainstate_backstory)
 
@@ -548,41 +548,41 @@ export const url = createURLBuilder({
 
 ## Async state
 
-Use the `useTransientState()` hook to track an asynchronous action's state, whether it's pending, successfully completed, or failed, without affecting the application's data management.
+Use the `useActionStatus()` hook to track an asynchronous action's state, whether it's pending, successfully completed, or failed, without affecting the application's data management.
 
 In the example below, storing and rendering the essential app data (`items`) and the happy path scenario remain unaffected. The loading and error state handling works like a decoupled scaffolding to the main scenario. (`items` are stored in local state here, but any other state used by the app can be there instead.)
 
 ```diff
-+ import { useTransientState } from "react-plainstate";
++ import { useActionStatus } from "react-plainstate";
 - import { fetchItems } from "./fetchItems.js";
 + import { fetchItems as rawFetchItems } from "./fetchItems.js";
 
   export function ItemList() {
     const [items, setItems] = useState([]);
-+   const [state, fetchItems] = useTransientState("items", rawFetchItems);
++   const [status, fetchItems] = useActionStatus("items", rawFetchItems);
 
     useEffect(() => {
       // The fetched items can be stored with any approach to app state
       fetchItems().then(setItems);
     }, [fetchItems]);
 
-+   if (state.initial || state.pending) return <p>Loading...</p>;
-+   if (state.error) return <p>An error occurred</p>;
++   if (status.initial || status.pending) return <p>Loading...</p>;
++   if (status.error) return <p>An error occurred</p>;
 
     return <ul>{items.map(/* ... */)}</ul>;
   }
 ```
 
 ```diff
-+ import { useTransientState } from "react-plainstate";
++ import { useActionStatus } from "react-plainstate";
 
-- export function Status({ state }) {
+- export function Status({ status }) {
 + export function Status() {
-+   const [state] = useTransientState("items");
++   const [status] = useActionStatus("items");
 
-    if (state.initial) return null;
-    if (state.pending) return <>Busy</>;
-    if (state.error) return <>Error</>;
+    if (status.initial) return null;
+    if (status.pending) return <>Busy</>;
+    if (status.error) return <>Error</>;
 
     return <>OK</>;
   }
@@ -590,20 +590,20 @@ In the example below, storing and rendering the essential app data (`items`) and
 
 &#x2BC8; [Live demo: Shared async action state](https://codesandbox.io/p/sandbox/x9d2c9?file=%252Fsrc%252FItemList.tsx)
 
-⬥ Just like before adding `useTransientState()` to a component's code, handling potential out-of-order async resolutions of multiple action calls belongs to the action's setup. `useTransientState()` doesn't impose specific behavior in this regard.
+⬥ Just like before adding `useActionStatus()` to a component's code, handling potential out-of-order async resolutions of multiple action calls belongs to the action's setup. `useActionStatus()` doesn't impose specific behavior in this regard.
 
-### Shared and local async action state
+### Shared and local async action status
 
-Use a string key with `useTransientState(key, action?)` to access the same action state from multiple components (as in `ItemList` and `Status` above). Pass `null` as the key to have the action state scoped locally to the component where the hook is used.
+Use a string key with `useActionStatus(key, action?)` to access the status of the same action from multiple components (as in `ItemList` and `Status` above). Pass `null` as the key to have the action status scoped locally to the component where the hook is used.
 
 ### Silent pending state
 
 Use case: background actions or optimistic updates.
 
-Set `{ silent: true }` as the last parameter of the trackable action returned from the `useTransientState` hook to prevent the `pending` property from switching to `true` in the pending state.
+Set `{ silent: true }` as the last parameter of the trackable action returned from the `useActionStatus` hook to prevent the `pending` property from switching to `true` in the pending state.
 
 ```js
-const [state, fetchItems] = useTransientState("items", rawFetchItems);
+const [state, fetchItems] = useActionStatus("items", rawFetchItems);
 //     ^ `state.pending` remains `false` in the silent mode
 
 fetchItems({ silent: true });
@@ -616,22 +616,22 @@ If the original action `rawFetchItems` has its own parameters, like, for example
 Use case: Avoid flashing a process indicator when the action is likely to complete in a short while by delaying the pending state.
 
 ```js
-const [state, fetchItems] = useTransientState("items", rawFetchItems);
+const [state, fetchItems] = useActionStatus("items", rawFetchItems);
 //     ^ `state.pending` remains `false` during the delay
 
 fetchItems({ delay: 500 }); // in milliseconds
 ```
 
-### Action state provider
+### Action status provider
 
-`<TransientStateProvider>` creates an isolated instance of initial shared async action state. Its prime use cases are SSR and tests. It isn't required with client-side rendering, but it can be used to separate action states of larger self-contained portions of an app.
+`<ActionStatusProvider>` creates an isolated instance of initial shared async action state. Its prime use cases are SSR and tests. It isn't required with client-side rendering, but it can be used to separate action states of larger self-contained portions of an app.
 
 ```jsx
-import { TransientStateProvider } from "react-plainstate";
+import { ActionStatusProvider } from "react-plainstate";
 
-<TransientStateProvider>
+<ActionStatusProvider>
   <App />
-</TransientStateProvider>;
+</ActionStatusProvider>;
 ```
 
 Use the provider to set up a specific initial async action state when required:
@@ -641,12 +641,12 @@ const initialState = {
   "fetch-items": { initial: false, pending: true },
 };
 
-<TransientStateProvider value={initialState}>
+<ActionStatusProvider value={initialState}>
   <App />
-</TransientStateProvider>;
+</ActionStatusProvider>;
 ```
 
-⬥ With an explicit value or without, the `<TransientStateProvider>`'s nested components will only respond to updates in the particular action state they subscribed to by means of `useTransientState`.
+⬥ With an explicit value or without, the `<ActionStatusProvider>`'s nested components will only respond to updates in the particular action state they subscribed to by means of `useActionStatus`.
 
 ## Annotated live demos
 
