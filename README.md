@@ -638,7 +638,7 @@ Use the provider to set up a specific initial async action state when required:
 
 ```jsx
 const initialState = {
-  "fetch-items": { initial: false, pending: true },
+  "items": { initial: false, pending: true },
 };
 
 <ActionStatusProvider value={initialState}>
