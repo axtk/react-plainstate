@@ -61,7 +61,7 @@ export function useActionStatus<F extends (...args: unknown[]) => unknown>(
   let [actionState, setActionState] = useExternalState(resolvedState);
 
   let trackableAction = useMemo(() => {
-    return action ? resolvedState.setSource(action) : null;
+    return action ? resolvedState.setAction(action) : null;
   }, [action, resolvedState]);
 
   return useMemo(() => {
