@@ -52,8 +52,7 @@ export function useActionStatus<F extends (...args: unknown[]) => unknown>(
       }
 
       actionStatus = statusItem;
-    }
-    else if (isState<ActionStatusData>(status)) actionStatus = status;
+    } else if (isState<ActionStatusData>(status)) actionStatus = status;
     else {
       if (!statusRef.current) statusRef.current = new ActionStatus();
 
@@ -61,7 +60,9 @@ export function useActionStatus<F extends (...args: unknown[]) => unknown>(
     }
 
     let resolvedAction = typeof status === "function" ? status : action;
-    let extendedAction = resolvedAction ? actionStatus.setAction(resolvedAction) : null;
+    let extendedAction = resolvedAction
+      ? actionStatus.setAction(resolvedAction)
+      : null;
 
     return [actionStatus, extendedAction];
   }, [status, statusMap, action]);
