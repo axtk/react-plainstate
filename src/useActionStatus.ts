@@ -14,64 +14,64 @@ export type ControllableActionStatusData = ActionStatusData & {
 };
 
 /**
- * The hook's `state` parameter is a unique string key or an instance of
- * `State`. Providing a string key or a `State` instance allows to share the
- * action state across multiple components. If the key is omitted or set to
- * `null`, the action state stays locally scoped to the component where the
- * hook is used.
+ * The hook's `status` parameter is a unique string key or an instance of
+ * `ActionStatus`. Providing a string key or an `ActionStatus` instance allows
+ * to share the action status across multiple components. If the key is omitted
+ * or set to `null`, the action status stays locally scoped to the component
+ * where the hook is used.
  */
 export function useActionStatus<F extends (...args: unknown[]) => unknown>(
-  state: string | ActionStatus | null,
+  status: string | ActionStatus | null,
   action: F,
 ): [ControllableActionStatusData, ActionStatusExtendedSource<F>];
 
 export function useActionStatus(
-  state: string | ActionStatus | null,
+  status: string | ActionStatus | null,
 ): [ControllableActionStatusData];
 
 export function useActionStatus<F extends (...args: unknown[]) => unknown>(
-  state: string | ActionStatus | null,
+  status: string | ActionStatus | null,
   action?: F,
 ): [ControllableActionStatusData, ActionStatusExtendedSource<F>?] {
-  let stateMap = useContext(ActionStatusContext);
-  let stateRef = useRef<ActionStatus | null>(null);
-  let [stateItemInited, setStateItemInited] = useState(false);
+  let statusMap = useContext(ActionStatusContext);
+  let statusRef = useRef<ActionStatus | null>(null);
+  let [statusItemInited, setStatusItemInited] = useState(false);
 
-  let resolvedState = useMemo(() => {
-    if (isState<ActionStatusData>(state)) return state;
+  let resolvedStatus = useMemo(() => {
+    if (isState<ActionStatusData>(status)) return status;
 
-    if (typeof state === "string") {
-      let stateItem = stateMap.get(state);
+    if (typeof status === "string") {
+      let statusItem = statusMap.get(status);
 
-      if (!stateItem) {
-        stateItem = new ActionStatus();
-        stateMap.set(state, stateItem);
+      if (!statusItem) {
+        statusItem = new ActionStatus();
+        statusMap.set(status, statusItem);
 
-        if (!stateItemInited) setStateItemInited(true);
+        if (!statusItemInited) setStatusItemInited(true);
       }
 
-      return stateItem;
+      return statusItem;
     }
 
-    if (!stateRef.current) stateRef.current = new ActionStatus();
+    if (!statusRef.current) statusRef.current = new ActionStatus();
 
-    return stateRef.current;
-  }, [state, stateMap, stateItemInited]);
+    return statusRef.current;
+  }, [status, statusMap, statusItemInited]);
 
-  let [actionState, setActionState] = useExternalState(resolvedState);
+  let [value, setValue] = useExternalState(resolvedStatus);
 
-  let trackableAction = useMemo(() => {
-    return action ? resolvedState.setAction(action) : null;
-  }, [action, resolvedState]);
+  let extendedAction = useMemo(() => {
+    return action ? resolvedStatus.setAction(action) : null;
+  }, [action, resolvedStatus]);
 
   return useMemo(() => {
-    let extendedActionState = {
-      ...actionState,
-      update: setActionState,
+    let extendedValue = {
+      ...value,
+      update: setValue,
     };
 
-    return trackableAction
-      ? [extendedActionState, trackableAction]
-      : [extendedActionState];
-  }, [trackableAction, actionState, setActionState]);
+    return extendedAction
+      ? [extendedValue, extendedAction]
+      : [extendedValue];
+  }, [extendedAction, value, setValue]);
 }
