@@ -588,7 +588,7 @@ In the example below, storing and rendering the essential app data (`items`) and
   }
 ```
 
-&#x2BC8; [Live demo: Shared async action state](https://codesandbox.io/p/sandbox/x9d2c9?file=%252Fsrc%252FItemList.tsx)
+&#x2BC8; [Live demo: Shared async action status](https://codesandbox.io/p/sandbox/x9d2c9?file=%252Fsrc%252FItemList.tsx)
 
 ⬥ Just like before adding `useActionStatus()` to a component's code, handling potential out-of-order async resolutions of multiple action calls belongs to the action's setup. `useActionStatus()` doesn't impose specific behavior in this regard.
 
@@ -673,7 +673,7 @@ Routing
 
 Async action state
 
-- [Shared async action state](https://codesandbox.io/p/sandbox/x9d2c9?file=%252Fsrc%252FItemList.tsx)
+- [Shared async action status](https://codesandbox.io/p/sandbox/x9d2c9?file=%252Fsrc%252FItemList.tsx)
 
 Find also the code of these live demos in the repo's [`tests`](https://github.com/axtk/react-plainstate/tree/main/tests) directory.
 
