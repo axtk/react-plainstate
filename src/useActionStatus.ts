@@ -70,8 +70,6 @@ export function useActionStatus<F extends (...args: unknown[]) => unknown>(
       update: setValue,
     };
 
-    return extendedAction
-      ? [extendedValue, extendedAction]
-      : [extendedValue];
+    return extendedAction ? [extendedValue, extendedAction] : [extendedValue];
   }, [extendedAction, value, setValue]);
 }

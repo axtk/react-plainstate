@@ -1,6 +1,6 @@
 import { type CSSProperties, useCallback, useEffect, useState } from "react";
 import { useActionStatus } from "../../../index.ts";
-import { fetchList as rawFetchList, type Item } from "./fetchList.ts";
+import { type Item, fetchList as rawFetchList } from "./fetchList.ts";
 
 export function ItemList() {
   const [items, setItems] = useState<Item[]>([]);
