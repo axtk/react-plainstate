@@ -594,7 +594,7 @@ In the example below, storing and rendering the essential app data (`items`) and
 
 ### Shared and local async action status
 
-Use a string key with `useActionStatus(key, action?)` to access the status of the same action from multiple components (as in `ItemList` and `Status` above). Pass `null` as the key to have the action status scoped locally to the component where the hook is used.
+Use a string key with `useActionStatus(key, action?)` to access the status of the same action from multiple components (as in `ItemList` and `Status` above). Pass `action` without a key to `useActionStatus(action)` to get an action status and a trackable action scoped locally to the component where the hook is used.
 
 ### Silent pending state
 

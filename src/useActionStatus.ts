@@ -40,8 +40,8 @@ export function useActionStatus<F extends (...args: unknown[]) => unknown>(
   let statusMap = useContext(ActionStatusContext);
   let statusRef = useRef<ActionStatus | null>(null);
 
-  let actionStatus = useMemo(() => {
-    if (isState<ActionStatusData>(status)) return status;
+  let [actionStatus, extendedAction] = useMemo(() => {
+    let actionStatus: ActionStatus;
 
     if (typeof status === "string") {
       let statusItem = statusMap.get(status);
@@ -51,21 +51,22 @@ export function useActionStatus<F extends (...args: unknown[]) => unknown>(
         statusMap.set(status, statusItem);
       }
 
-      return statusItem;
+      actionStatus = statusItem;
+    }
+    else if (isState<ActionStatusData>(status)) actionStatus = status;
+    else {
+      if (!statusRef.current) statusRef.current = new ActionStatus();
+
+      actionStatus = statusRef.current;
     }
 
-    if (!statusRef.current) statusRef.current = new ActionStatus();
+    let resolvedAction = typeof status === "function" ? status : action;
+    let extendedAction = resolvedAction ? actionStatus.setAction(resolvedAction) : null;
 
-    return statusRef.current;
-  }, [status, statusMap]);
+    return [actionStatus, extendedAction];
+  }, [status, statusMap, action]);
 
   let [value, setValue] = useExternalState(actionStatus);
-
-  let extendedAction = useMemo(() => {
-    let resolvedAction = typeof status === "function" ? status : action;
-
-    return resolvedAction ? actionStatus.setAction(resolvedAction) : null;
-  }, [status, action, actionStatus]);
 
   return useMemo(() => {
     let extendedValue = {
