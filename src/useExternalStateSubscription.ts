@@ -49,7 +49,6 @@ export function useExternalStateSubscription<
 
     return () => {
       cleanup?.();
-      state.stop();
       initialStateRevision.current = state.revision;
       mounted.current = false;
     };
