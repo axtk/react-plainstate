@@ -4,7 +4,7 @@ import {
   type ActionStatusExtendedSource,
   isState,
 } from "plainstate";
-import { useContext, useMemo, useRef, useState } from "react";
+import { useContext, useMemo, useRef } from "react";
 import { ActionStatusContext } from "./ActionStatusContext.ts";
 import type { SetExternalStateValue } from "./types/SetExternalStateValue.ts";
 import { useExternalState } from "./useExternalState.ts";
@@ -21,23 +21,26 @@ export type ControllableActionStatusData = ActionStatusData & {
  * where the hook is used.
  */
 export function useActionStatus<F extends (...args: unknown[]) => unknown>(
-  status: string | ActionStatus | null,
+  status: string | ActionStatus,
   action: F,
 ): [ControllableActionStatusData, ActionStatusExtendedSource<F>];
 
 export function useActionStatus(
-  status: string | ActionStatus | null,
+  status: string | ActionStatus,
 ): [ControllableActionStatusData];
 
 export function useActionStatus<F extends (...args: unknown[]) => unknown>(
-  status: string | ActionStatus | null,
+  action: F,
+): [ControllableActionStatusData, ActionStatusExtendedSource<F>];
+
+export function useActionStatus<F extends (...args: unknown[]) => unknown>(
+  status: string | ActionStatus | F,
   action?: F,
 ): [ControllableActionStatusData, ActionStatusExtendedSource<F>?] {
   let statusMap = useContext(ActionStatusContext);
   let statusRef = useRef<ActionStatus | null>(null);
-  let [statusItemInited, setStatusItemInited] = useState(false);
 
-  let resolvedStatus = useMemo(() => {
+  let actionStatus = useMemo(() => {
     if (isState<ActionStatusData>(status)) return status;
 
     if (typeof status === "string") {
@@ -46,8 +49,6 @@ export function useActionStatus<F extends (...args: unknown[]) => unknown>(
       if (!statusItem) {
         statusItem = new ActionStatus();
         statusMap.set(status, statusItem);
-
-        if (!statusItemInited) setStatusItemInited(true);
       }
 
       return statusItem;
@@ -56,13 +57,15 @@ export function useActionStatus<F extends (...args: unknown[]) => unknown>(
     if (!statusRef.current) statusRef.current = new ActionStatus();
 
     return statusRef.current;
-  }, [status, statusMap, statusItemInited]);
+  }, [status, statusMap]);
 
-  let [value, setValue] = useExternalState(resolvedStatus);
+  let [value, setValue] = useExternalState(actionStatus);
 
   let extendedAction = useMemo(() => {
-    return action ? resolvedStatus.setAction(action) : null;
-  }, [action, resolvedStatus]);
+    let resolvedAction = typeof status === "function" ? status : action;
+
+    return resolvedAction ? actionStatus.setAction(resolvedAction) : null;
+  }, [status, action, actionStatus]);
 
   return useMemo(() => {
     let extendedValue = {
