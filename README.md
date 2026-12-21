@@ -228,7 +228,7 @@ Use the `useExternalStateSubscription(state, subscribe?, getSnapshot?)` hook for
 
 ```js
 import { useMemo } from "react";
-import { State, subscribe, useExternalState } from "react-plainstate";
+import { State, useExternalStateSubscription } from "react-plainstate";
 
 const itemState = new State({
   /* A map of `<id>: <item>` */
