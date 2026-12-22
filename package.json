@@ -58,12 +58,12 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "auxsrv": "^0.3.23",
-    "immer": "11.2.16",
+    "immer": "11.2.26",
     "react-dom": "^19.3.1",
     "url-shape": "^2.1.6",
     "zod": "^4.6.7"
   },
   "dependencies": {
-    "plainstate": "^0.9.11"
+    "plainstate": "^0.9.12"
   }
 }
